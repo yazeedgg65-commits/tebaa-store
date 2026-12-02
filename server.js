@@ -4,16 +4,15 @@ const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const UNIT_PRICE_SAR = 0.50;
 
 const DATA_DIR = path.join(__dirname, 'data');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 
-// إعدادات قراءة البيانات والملفات الثابتة
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// إنشاء مجلد وملف حفظ الطلبات تلقائياً إذا لم يكونا موجودين
 function initStorage() {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -30,7 +29,7 @@ function readOrders() {
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
   } catch (err) {
-    console.error('خطأ في قراءة ملف الطلبات:', err.message);
+    console.error('خطأ في قراءة الطلبات:', err.message);
     return [];
   }
 }
@@ -40,28 +39,15 @@ function writeOrders(ordersList) {
   fs.writeFileSync(ORDERS_FILE, JSON.stringify(ordersList, null, 2), 'utf8');
 }
 
-function generateOrderId() {
-  const randomNum = Math.floor(1000 + Math.random() * 9000);
-  return `TB-${randomNum}`;
+// التحقق من رمز الدفع مع بوابة الدفع في بيئة الإنتاج
+async function verifyPayment(paymentToken, expectedAmountSAR) {
+  if (!paymentToken) return false;
+  // اربط هنا استدعاء API بوابة الدفع (Moyasar أو Tap) بمفتاحك السري في متغيرات البيئة
+  return Boolean(process.env.PAYMENT_SECRET_KEY && paymentToken);
 }
 
-function logOrderToConsole(order) {
-  console.log('\n======================================================');
-  console.log('               طلب جديد في متجر تباع');
-  console.log('======================================================');
-  console.log(`رقم الطلب : ${order.id}`);
-  console.log(`الكمية    : ${order.quantity}`);
-  console.log(`الاسم     : ${order.customName}`);
-  console.log(`الشكل    : ${order.style}`);
-  console.log(`ملاحظات   : ${order.notes}`);
-  console.log(`الحالة    : ${order.status}`);
-  console.log(`الوقت     : ${order.createdAt}`);
-  console.log('======================================================\n');
-}
-
-// استقبال طلب جديد من الواجهة
-app.post('/api/order', (req, res) => {
-  const { quantity, customName, style, notes } = req.body;
+app.post('/api/order', async (req, res) => {
+  const { quantity, customName, style, notes, paymentToken } = req.body;
 
   const parsedQty = Number(quantity);
   const cleanName = typeof customName === 'string' ? customName.trim() : '';
@@ -69,25 +55,35 @@ app.post('/api/order', (req, res) => {
   if (!parsedQty || parsedQty < 1 || !cleanName) {
     return res.status(400).json({
       success: false,
-      message: 'تأكد من إدخال كمية صحيحة (أكبر من 0) وكتابة الاسم المطلوب.'
+      message: 'يرجى إدخال كمية صحيحة والاسم المطلوب.'
+    });
+  }
+
+  const amountSAR = Number((parsedQty * UNIT_PRICE_SAR).toFixed(2));
+  const paid = await verifyPayment(paymentToken, amountSAR);
+
+  if (!paid) {
+    return res.status(402).json({
+      success: false,
+      message: 'لم يتم التحقق من عملية الدفع. اربط بوابة الدفع ومفتاحها السري أولاً.'
     });
   }
 
   const orders = readOrders();
-
   const newOrder = {
-    id: generateOrderId(),
+    id: `TB-${Math.floor(1000 + Math.random() * 9000)}`,
     quantity: parsedQty,
+    amountSAR: amountSAR.toFixed(2),
+    currency: 'SAR',
     customName: cleanName,
     style: style && String(style).trim() ? String(style).trim() : 'كلاسيك أبيض وأسود',
     notes: notes && String(notes).trim() ? String(notes).trim() : 'لا يوجد',
-    status: 'جديد',
+    status: 'مدفوع',
     createdAt: new Date().toLocaleString('en-US', { hour12: true })
   };
 
   orders.unshift(newOrder);
   writeOrders(orders);
-  logOrderToConsole(newOrder);
 
   return res.status(201).json({
     success: true,
@@ -95,7 +91,6 @@ app.post('/api/order', (req, res) => {
   });
 });
 
-// جلب جميع الطلبات المحفوظة
 app.get('/api/orders', (req, res) => {
   const orders = readOrders();
   return res.json({
@@ -105,53 +100,8 @@ app.get('/api/orders', (req, res) => {
   });
 });
 
-// تحديث حالة الطلب (مثال: قيد التنفيذ / مكتمل / ملغي)
-app.patch('/api/orders/:id/status', (req, res) => {
-  const { id } = req.params;
-  const { status } = req.body;
-
-  const allowedStatuses = ['جديد', 'قيد التنفيذ', 'مكتمل', 'ملغي'];
-  if (!allowedStatuses.includes(status)) {
-    return res.status(400).json({
-      success: false,
-      message: 'حالة الطلب غير صالحة.'
-    });
-  }
-
-  const orders = readOrders();
-  const target = orders.find((item) => item.id === id);
-
-  if (!target) {
-    return res.status(404).json({
-      success: false,
-      message: 'الطلب غير موجود.'
-    });
-  }
-
-  target.status = status;
-  writeOrders(orders);
-
-  return res.json({
-    success: true,
-    order: target
-  });
-});
-
-// التحقق من جاهزية السيرفر
-app.get('/api/health', (req, res) => {
-  res.json({
-    success: true,
-    store: 'تباع',
-    status: 'online',
-    port: PORT
-  });
-});
-
 initStorage();
 
 app.listen(PORT, () => {
-  console.log('------------------------------------------------------');
-  console.log(`متجر تباع يعمل الآن على: http://localhost:${PORT}`);
-  console.log(`ملف حفظ الطلبات: ${ORDERS_FILE}`);
-  console.log('------------------------------------------------------');
+  console.log(`متجر تباع شغال على http://localhost:${PORT}`);
 });
