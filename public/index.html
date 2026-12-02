@@ -42,7 +42,6 @@
       line-height: 1.6;
     }
 
-    /* الهيدر العلوي بأسلوب Meta AI */
     header {
       width: 100%;
       max-width: 760px;
@@ -50,8 +49,8 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 20px;
-      margin-bottom: 36px;
-      background: rgba(255, 255, 255, 0.85);
+      margin-bottom: 32px;
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-pill);
@@ -102,7 +101,6 @@
       border-radius: 50%;
     }
 
-    /* الحاوية الرئيسية */
     main {
       width: 100%;
       max-width: 760px;
@@ -113,22 +111,21 @@
 
     .hero-text {
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     .hero-text h1 {
-      font-size: 2.1rem;
+      font-size: 2.05rem;
       font-weight: 700;
       letter-spacing: -0.03em;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .hero-text p {
       color: var(--text-secondary);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
-    /* بطاقة الطلب الرئيسية */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
@@ -156,7 +153,6 @@
       font-weight: 400;
     }
 
-    /* أزرار اختيار الكمية السريعة */
     .quick-amounts {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -207,7 +203,6 @@
       box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.06);
     }
 
-    /* خيارات الشكل */
     .styles-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -244,7 +239,6 @@
       color: var(--text-secondary);
     }
 
-    /* صندوق المعاينة الحية */
     .preview-box {
       background: var(--bg-subtle);
       border: 1px dashed #cbd5e1;
@@ -265,13 +259,18 @@
 
     .preview-value {
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--text-primary);
     }
 
-    /* زر الإرسال */
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
     .submit-btn {
-      width: 100%;
+      flex: 1;
       background: var(--accent-black);
       color: #ffffff;
       border: none;
@@ -296,7 +295,23 @@
       cursor: not-allowed;
     }
 
-    /* إشعار النجاح */
+    .clear-btn {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      padding: 16px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .clear-btn:hover {
+      border-color: var(--accent-black);
+      background: #ffffff;
+    }
+
     .alert {
       display: none;
       margin-top: 16px;
@@ -321,7 +336,6 @@
       color: #b91c1c;
     }
 
-    /* قسم الطلبات الأخيرة */
     .recent-header {
       display: flex;
       justify-content: space-between;
@@ -367,6 +381,12 @@
       color: var(--text-secondary);
     }
 
+    .order-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .order-badge {
       background: #ffffff;
       border: 1px solid var(--border-light);
@@ -376,12 +396,27 @@
       font-weight: 600;
     }
 
+    .status-badge {
+      background: #0a0a0a;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
     @media (max-width: 520px) {
       .quick-amounts {
         grid-template-columns: repeat(2, 1fr);
       }
       .hero-text h1 {
-        font-size: 1.7rem;
+        font-size: 1.65rem;
+      }
+      .actions-row {
+        flex-direction: column;
+      }
+      .clear-btn {
+        width: 100%;
       }
     }
   </style>
@@ -407,7 +442,6 @@
 
     <section class="card">
       <form id="orderForm">
-        <!-- الكمية -->
         <div class="form-group">
           <label class="form-label">
             <span>1. الكمية المطلوبة</span>
@@ -422,7 +456,6 @@
           <input type="number" id="quantity" value="100" min="1" placeholder="أدخل الكمية يدوياً..." required />
         </div>
 
-        <!-- الاسم -->
         <div class="form-group">
           <label class="form-label" for="customName">
             <span>2. الاسم المطلوب في الطلب</span>
@@ -431,7 +464,6 @@
           <input type="text" id="customName" placeholder="مثال: Yazeed أو الاسم اللي تبغاه يظهر" required />
         </div>
 
-        <!-- الشكل -->
         <div class="form-group">
           <label class="form-label">
             <span>3. الشكل أو النمط</span>
@@ -457,7 +489,6 @@
           </div>
         </div>
 
-        <!-- ملاحظات إضافية -->
         <div class="form-group">
           <label class="form-label" for="notes">
             <span>4. تفاصيل الشكل أو ملاحظات إضافية</span>
@@ -466,20 +497,21 @@
           <textarea id="notes" rows="2" placeholder="اكتب أي وصف إضافي للشكل اللي في بالك..."></textarea>
         </div>
 
-        <!-- معاينة حية -->
         <div class="preview-box">
           <div>
             <div class="preview-label">ملخص طلبك المباشر:</div>
-            <div class="preview-value" id="livePreview">100 قطعة • بدون اسم • كلاسيك أبيض وأسود</div>
+            <div class="preview-value" id="livePreview">الكمية: 100 • الاسم: بدون اسم • الشكل: كلاسيك أبيض وأسود</div>
           </div>
         </div>
 
-        <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب للسيرفر</button>
+        <div class="actions-row">
+          <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب للسيرفر</button>
+          <button type="button" class="clear-btn" id="clearBtn">تفريغ</button>
+        </div>
         <div id="alertBox" class="alert"></div>
       </form>
     </section>
 
-    <!-- قائمة الطلبات المسجلة في الجلسة -->
     <section class="card" id="ordersSection" style="display: none;">
       <div class="recent-header">
         <h2>الطلبات المرسلة مؤخراً</h2>
@@ -499,6 +531,7 @@
     const orderForm = document.getElementById('orderForm');
     const alertBox = document.getElementById('alertBox');
     const submitBtn = document.getElementById('submitBtn');
+    const clearBtn = document.getElementById('clearBtn');
     const ordersSection = document.getElementById('ordersSection');
     const ordersList = document.getElementById('ordersList');
     const ordersCount = document.getElementById('ordersCount');
@@ -511,7 +544,6 @@
       livePreview.textContent = `الكمية: ${q} • الاسم: ${n} • الشكل: ${selectedStyle}`;
     }
 
-    // أزرار الكمية السريعة
     chipBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         chipBtns.forEach(b => b.classList.remove('active'));
@@ -530,7 +562,6 @@
 
     nameInput.addEventListener('input', updatePreview);
 
-    // اختيار الشكل
     styleCards.forEach(card => {
       card.addEventListener('click', () => {
         styleCards.forEach(c => c.classList.remove('selected'));
@@ -540,7 +571,17 @@
       });
     });
 
-    // جلب الطلبات السابقة من السيرفر
+    clearBtn.addEventListener('click', () => {
+      qtyInput.value = '100';
+      chipBtns.forEach(b => b.classList.toggle('active', b.dataset.qty === '100'));
+      nameInput.value = '';
+      notesInput.value = '';
+      styleCards.forEach((c, idx) => c.classList.toggle('selected', idx === 0));
+      selectedStyle = styleCards[0].dataset.style;
+      alertBox.className = 'alert';
+      updatePreview();
+    });
+
     async function loadOrders() {
       try {
         const res = await fetch('/api/orders');
@@ -554,7 +595,10 @@
                 <span class="order-title">${o.customName} — الكمية: ${o.quantity}</span>
                 <span class="order-meta">الشكل: ${o.style} | ${o.notes}</span>
               </div>
-              <span class="order-badge">#${o.id}</span>
+              <div class="order-tags">
+                ${o.status ? `<span class="status-badge">${o.status}</span>` : ''}
+                <span class="order-badge">#${o.id}</span>
+              </div>
             </div>
           `).join('');
         }
@@ -563,7 +607,6 @@
       }
     }
 
-    // إرسال النموذج
     orderForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       submitBtn.disabled = true;
