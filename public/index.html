@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تباع | منصة الطلبات المخصصة</title>
+  <title>تباع | الدفع والطلبات المخصصة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -239,77 +239,68 @@
       color: var(--text-secondary);
     }
 
-    .preview-box {
+    .summary-box {
       background: var(--bg-subtle);
-      border: 1px dashed #cbd5e1;
+      border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 16px 20px;
+      padding: 18px 20px;
       margin-bottom: 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .preview-label {
+    .summary-label {
       font-size: 0.85rem;
       color: var(--text-secondary);
     }
 
-    .preview-value {
+    .summary-value {
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text-primary);
     }
 
-    .actions-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
+    .price-box {
+      text-align: left;
     }
 
-    .submit-btn {
-      flex: 1;
+    .price-amount {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .apple-pay-btn {
+      width: 100%;
       background: var(--accent-black);
       color: #ffffff;
       border: none;
-      padding: 16px;
+      padding: 16px 20px;
       border-radius: var(--radius-pill);
       font-size: 1.05rem;
       font-weight: 600;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
-    .submit-btn:hover {
+    .apple-pay-btn:hover {
       background: var(--accent-hover);
     }
 
-    .submit-btn:active {
+    .apple-pay-btn:active {
       transform: scale(0.99);
     }
 
-    .submit-btn:disabled {
-      opacity: 0.6;
+    .apple-pay-btn:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
-    }
-
-    .clear-btn {
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      border: 1px solid var(--border-light);
-      padding: 16px 20px;
-      border-radius: var(--radius-pill);
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .clear-btn:hover {
-      border-color: var(--accent-black);
-      background: #ffffff;
     }
 
     .alert {
@@ -317,7 +308,7 @@
       margin-top: 16px;
       padding: 14px 18px;
       border-radius: var(--radius-md);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
       text-align: center;
     }
@@ -396,15 +387,6 @@
       font-weight: 600;
     }
 
-    .status-badge {
-      background: #0a0a0a;
-      color: #ffffff;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 0.78rem;
-      font-weight: 500;
-    }
-
     @media (max-width: 520px) {
       .quick-amounts {
         grid-template-columns: repeat(2, 1fr);
@@ -412,10 +394,8 @@
       .hero-text h1 {
         font-size: 1.65rem;
       }
-      .actions-row {
-        flex-direction: column;
-      }
-      .clear-btn {
+      .price-box {
+        text-align: right;
         width: 100%;
       }
     }
@@ -430,14 +410,14 @@
     </div>
     <div class="status-pill">
       <span class="status-dot"></span>
-      <span>استقبال الطلبات متاح</span>
+      <span>Apple Pay • SAR</span>
     </div>
   </header>
 
   <main>
     <div class="hero-text">
-      <h1>اطلب الكمية والشكل اللي يناسبك</h1>
-      <p>حدد العدد المطلوب، اكتب الاسم، واختر التصميم ليصل للسيرفر فوراً.</p>
+      <h1>اطلب الكمية والشكل وادفع فوراً</h1>
+      <p>يتم اعتماد الطلب وتسجيله في السيرفر بعد إتمام الدفع عبر Apple Pay.</p>
     </div>
 
     <section class="card">
@@ -445,7 +425,7 @@
         <div class="form-group">
           <label class="form-label">
             <span>1. الكمية المطلوبة</span>
-            <span class="form-hint">اختر رقم سريع أو اكتب أي عدد</span>
+            <span class="form-hint">سعر الوحدة: 0.50 SAR</span>
           </label>
           <div class="quick-amounts">
             <button type="button" class="chip-btn" data-qty="50">50</button>
@@ -459,15 +439,15 @@
         <div class="form-group">
           <label class="form-label" for="customName">
             <span>2. الاسم المطلوب في الطلب</span>
-            <span class="form-hint">اسمك في السيرفر أو الاسم المخصص</span>
+            <span class="form-hint">الاسم الذي سيظهر في الطلب</span>
           </label>
-          <input type="text" id="customName" placeholder="مثال: Yazeed أو الاسم اللي تبغاه يظهر" required />
+          <input type="text" id="customName" placeholder="مثال: Yazeed أو الاسم المطلوب" required />
         </div>
 
         <div class="form-group">
           <label class="form-label">
             <span>3. الشكل أو النمط</span>
-            <span class="form-hint">اختر الستايل المناسب</span>
+            <span class="form-hint">اختر الشكل المناسب</span>
           </label>
           <div class="styles-grid" id="stylesGrid">
             <div class="style-card selected" data-style="كلاسيك أبيض وأسود">
@@ -497,24 +477,29 @@
           <textarea id="notes" rows="2" placeholder="اكتب أي وصف إضافي للشكل اللي في بالك..."></textarea>
         </div>
 
-        <div class="preview-box">
+        <div class="summary-box">
           <div>
-            <div class="preview-label">ملخص طلبك المباشر:</div>
-            <div class="preview-value" id="livePreview">الكمية: 100 • الاسم: بدون اسم • الشكل: كلاسيك أبيض وأسود</div>
+            <div class="summary-label">ملخص الطلب:</div>
+            <div class="summary-value" id="livePreview">الكمية: 100 • الاسم: بدون اسم • الشكل: كلاسيك أبيض وأسود</div>
+          </div>
+          <div class="price-box">
+            <div class="summary-label">الإجمالي للدفع:</div>
+            <div class="price-amount" id="totalPrice">50.00 SAR</div>
           </div>
         </div>
 
-        <div class="actions-row">
-          <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب للسيرفر</button>
-          <button type="button" class="clear-btn" id="clearBtn">تفريغ</button>
-        </div>
+        <button type="submit" class="apple-pay-btn" id="payBtn">
+          <span> Pay</span>
+          <span id="payBtnText">إتمام الدفع وتأكيد الطلب</span>
+        </button>
+
         <div id="alertBox" class="alert"></div>
       </form>
     </section>
 
     <section class="card" id="ordersSection" style="display: none;">
       <div class="recent-header">
-        <h2>الطلبات المرسلة مؤخراً</h2>
+        <h2>الطلبات المدفوعة مؤخراً</h2>
         <span class="form-hint" id="ordersCount">0 طلبات</span>
       </div>
       <div class="orders-list" id="ordersList"></div>
@@ -522,26 +507,36 @@
   </main>
 
   <script>
+    const UNIT_PRICE_SAR = 0.50; // غيّر سعر القطعة حسب تسعيرك
+
     const qtyInput = document.getElementById('quantity');
     const nameInput = document.getElementById('customName');
     const notesInput = document.getElementById('notes');
     const livePreview = document.getElementById('livePreview');
+    const totalPriceEl = document.getElementById('totalPrice');
     const chipBtns = document.querySelectorAll('.chip-btn');
     const styleCards = document.querySelectorAll('.style-card');
     const orderForm = document.getElementById('orderForm');
     const alertBox = document.getElementById('alertBox');
-    const submitBtn = document.getElementById('submitBtn');
-    const clearBtn = document.getElementById('clearBtn');
+    const payBtn = document.getElementById('payBtn');
+    const payBtnText = document.getElementById('payBtnText');
     const ordersSection = document.getElementById('ordersSection');
     const ordersList = document.getElementById('ordersList');
     const ordersCount = document.getElementById('ordersCount');
 
     let selectedStyle = 'كلاسيك أبيض وأسود';
 
-    function updatePreview() {
-      const q = qtyInput.value || 0;
+    function getAmountSAR() {
+      const qty = Math.max(1, Number(qtyInput.value) || 0);
+      return Number((qty * UNIT_PRICE_SAR).toFixed(2));
+    }
+
+    function updateSummary() {
+      const q = Math.max(1, Number(qtyInput.value) || 0);
       const n = nameInput.value.trim() || 'بدون اسم';
+      const total = getAmountSAR().toFixed(2);
       livePreview.textContent = `الكمية: ${q} • الاسم: ${n} • الشكل: ${selectedStyle}`;
+      totalPriceEl.textContent = `${total} SAR`;
     }
 
     chipBtns.forEach(btn => {
@@ -549,7 +544,7 @@
         chipBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         qtyInput.value = btn.dataset.qty;
-        updatePreview();
+        updateSummary();
       });
     });
 
@@ -557,30 +552,67 @@
       chipBtns.forEach(b => {
         b.classList.toggle('active', b.dataset.qty === qtyInput.value);
       });
-      updatePreview();
+      updateSummary();
     });
 
-    nameInput.addEventListener('input', updatePreview);
+    nameInput.addEventListener('input', updateSummary);
 
     styleCards.forEach(card => {
       card.addEventListener('click', () => {
         styleCards.forEach(c => c.classList.remove('selected'));
         card.classList.add('selected');
         selectedStyle = card.dataset.style;
-        updatePreview();
+        updateSummary();
       });
     });
 
-    clearBtn.addEventListener('click', () => {
-      qtyInput.value = '100';
-      chipBtns.forEach(b => b.classList.toggle('active', b.dataset.qty === '100'));
-      nameInput.value = '';
-      notesInput.value = '';
-      styleCards.forEach((c, idx) => c.classList.toggle('selected', idx === 0));
-      selectedStyle = styleCards[0].dataset.style;
-      alertBox.className = 'alert';
-      updatePreview();
-    });
+    // بدء جلسة Apple Pay على المتصفحات الداعمة (مثل Safari على iPhone / Mac)
+    async function triggerApplePaySession(amountSAR, label) {
+      const canUseApplePay =
+        window.ApplePaySession &&
+        ApplePaySession.canMakePayments();
+
+      if (!canUseApplePay) {
+        throw new Error(
+          'Apple Pay غير متاح على هذا الجهاز أو المتصفح حالياً (يتطلب جهاز/متصفح Apple ورابط HTTPS مفعّل في بوابة الدفع).'
+        );
+      }
+
+      return new Promise((resolve, reject) => {
+        const request = {
+          countryCode: 'SA',
+          currencyCode: 'SAR',
+          supportedNetworks: ['mada', 'visa', 'masterCard'],
+          merchantCapabilities: ['supports3DS'],
+          total: {
+            label,
+            amount: amountSAR.toFixed(2),
+            type: 'final'
+          }
+        };
+
+        const session = new ApplePaySession(3, request);
+
+        session.onvalidatemerchant = async () => {
+          // هنا يتم طلب جلسة التحقق من التاجر عبر السيرفر/بوابة الدفع في الإنتاج
+          reject(new Error('أكمل ربط مفتاح بوابة الدفع (Moyasar / Tap) لإتمام التحقق الفعلي من التاجر.'));
+        };
+
+        session.onpaymentauthorized = async (event) => {
+          // يُرسل event.payment.token إلى السيرفر لتنفيذ العملية والتحقق منها
+          resolve({
+            paymentToken: event.payment?.token || null
+          });
+          session.completePayment(ApplePaySession.STATUS_SUCCESS);
+        };
+
+        session.oncancel = () => {
+          reject(new Error('تم إلغاء عملية الدفع عبر Apple Pay.'));
+        };
+
+        session.begin();
+      });
+    }
 
     async function loadOrders() {
       try {
@@ -593,10 +625,10 @@
             <div class="order-item">
               <div class="order-main">
                 <span class="order-title">${o.customName} — الكمية: ${o.quantity}</span>
-                <span class="order-meta">الشكل: ${o.style} | ${o.notes}</span>
+                <span class="order-meta">الشكل: ${o.style} | المدفوع: ${o.amountSAR || '0.00'} SAR</span>
               </div>
               <div class="order-tags">
-                ${o.status ? `<span class="status-badge">${o.status}</span>` : ''}
+                <span class="order-badge">مدفوع</span>
                 <span class="order-badge">#${o.id}</span>
               </div>
             </div>
@@ -609,45 +641,56 @@
 
     orderForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'جاري إرسال الطلب...';
+      payBtn.disabled = true;
+      payBtnText.textContent = 'جاري فتح Apple Pay...';
       alertBox.className = 'alert';
 
+      const amountSAR = getAmountSAR();
+      const cleanName = nameInput.value.trim();
+
       try {
+        const paymentResult = await triggerApplePaySession(
+          amountSAR,
+          `متجر تباع - ${cleanName} (${qtyInput.value})`
+        );
+
+        payBtnText.textContent = 'جاري تأكيد الطلب...';
+
         const response = await fetch('/api/order', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             quantity: qtyInput.value,
-            customName: nameInput.value,
+            customName: cleanName,
             style: selectedStyle,
-            notes: notesInput.value
+            notes: notesInput.value,
+            paymentToken: paymentResult.paymentToken
           })
         });
 
         const result = await response.json();
 
         if (result.success) {
-          alertBox.textContent = `تم استلام طلبك بنجاح! رقم الطلب: ${result.order.id}`;
+          alertBox.textContent = `تم الدفع وتأكيد طلبك! رقم الطلب: ${result.order.id}`;
           alertBox.classList.add('success');
           nameInput.value = '';
           notesInput.value = '';
-          updatePreview();
+          updateSummary();
           loadOrders();
         } else {
-          alertBox.textContent = result.message || 'حدث خطأ أثناء الإرسال.';
+          alertBox.textContent = result.message || 'تعذر اعتماد الطلب.';
           alertBox.classList.add('error');
         }
       } catch (error) {
-        alertBox.textContent = 'تعذر الاتصال بالسيرفر.';
+        alertBox.textContent = error.message || 'حدث خطأ أثناء الدفع.';
         alertBox.classList.add('error');
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'إرسال الطلب للسيرفر';
+        payBtn.disabled = false;
+        payBtnText.textContent = 'إتمام الدفع وتأكيد الطلب';
       }
     });
 
-    updatePreview();
+    updateSummary();
     loadOrders();
   </script>
 </body>
