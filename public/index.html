@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تباع | منصة الطلبات المخصصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #ffffff;
+      --bg-subtle: #f7f8fa;
+      --bg-card: #ffffff;
+      --text-primary: #0a0a0a;
+      --text-secondary: #5f6368;
+      --border-light: #e5e7eb;
+      --border-focus: #0a0a0a;
+      --accent-black: #0a0a0a;
+      --accent-hover: #262626;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 9999px;
+      --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 60px;
+      line-height: 1.6;
+    }
+
+    /* الهيدر العلوي بأسلوب Meta AI */
+    header {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      margin-bottom: 36px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-pill);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-ring {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-black);
+      display: inline-block;
+      position: relative;
+    }
+
+    .brand-ring::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--accent-black);
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+    }
+
+    /* الحاوية الرئيسية */
+    main {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero-text {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .hero-text p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* بطاقة الطلب الرئيسية */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* أزرار اختيار الكمية السريعة */
+    .quick-amounts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      padding: 10px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: #b0b5bc;
+    }
+
+    .chip-btn.active {
+      background: var(--accent-black);
+      color: #ffffff;
+      border-color: var(--accent-black);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      background: #ffffff;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.06);
+    }
+
+    /* خيارات الشكل */
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .style-card {
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .style-card:hover {
+      border-color: #9ca3af;
+    }
+
+    .style-card.selected {
+      background: #ffffff;
+      border: 2px solid var(--accent-black);
+    }
+
+    .style-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: block;
+    }
+
+    .style-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* صندوق المعاينة الحية */
+    .preview-box {
+      background: var(--bg-subtle);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .preview-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .preview-value {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    /* زر الإرسال */
+    .submit-btn {
+      width: 100%;
+      background: var(--accent-black);
+      color: #ffffff;
+      border: none;
+      padding: 16px;
+      border-radius: var(--radius-pill);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* إشعار النجاح */
+    .alert {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .alert.success {
+      display: block;
+      background: #f3f4f6;
+      border: 1px solid #0a0a0a;
+      color: #0a0a0a;
+    }
+
+    .alert.error {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #ef4444;
+      color: #b91c1c;
+    }
+
+    /* قسم الطلبات الأخيرة */
+    .recent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .recent-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .order-main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .order-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .order-meta {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .order-badge {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 520px) {
+      .quick-amounts {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-text h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-ring"></span>
+      <span>تباع</span>
+    </div>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span>استقبال الطلبات متاح</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-text">
+      <h1>اطلب الكمية والشكل اللي يناسبك</h1>
+      <p>حدد العدد المطلوب، اكتب الاسم، واختر التصميم ليصل للسيرفر فوراً.</p>
+    </div>
+
+    <section class="card">
+      <form id="orderForm">
+        <!-- الكمية -->
+        <div class="form-group">
+          <label class="form-label">
+            <span>1. الكمية المطلوبة</span>
+            <span class="form-hint">اختر رقم سريع أو اكتب أي عدد</span>
+          </label>
+          <div class="quick-amounts">
+            <button type="button" class="chip-btn" data-qty="50">50</button>
+            <button type="button" class="chip-btn active" data-qty="100">100</button>
+            <button type="button" class="chip-btn" data-qty="250">250</button>
+            <button type="button" class="chip-btn" data-qty="500">500</button>
+          </div>
+          <input type="number" id="quantity" value="100" min="1" placeholder="أدخل الكمية يدوياً..." required />
+        </div>
+
+        <!-- الاسم -->
+        <div class="form-group">
+          <label class="form-label" for="customName">
+            <span>2. الاسم المطلوب في الطلب</span>
+            <span class="form-hint">اسمك في السيرفر أو الاسم المخصص</span>
+          </label>
+          <input type="text" id="customName" placeholder="مثال: Yazeed أو الاسم اللي تبغاه يظهر" required />
+        </div>
+
+        <!-- الشكل -->
+        <div class="form-group">
+          <label class="form-label">
+            <span>3. الشكل أو النمط</span>
+            <span class="form-hint">اختر الستايل المناسب</span>
+          </label>
+          <div class="styles-grid" id="stylesGrid">
+            <div class="style-card selected" data-style="كلاسيك أبيض وأسود">
+              <span class="style-title">كلاسيك</span>
+              <span class="style-desc">نظيف وبسيط</span>
+            </div>
+            <div class="style-card" data-style="مودرن حاد">
+              <span class="style-title">مودرن</span>
+              <span class="style-desc">عصري وبارز</span>
+            </div>
+            <div class="style-card" data-style="فخم / VIP">
+              <span class="style-title">فخم VIP</span>
+              <span class="style-desc">تفاصيل مميزة</span>
+            </div>
+            <div class="style-card" data-style="مخصص حسب الوصف">
+              <span class="style-title">مخصص</span>
+              <span class="style-desc">اكتبه بالملاحظات</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ملاحظات إضافية -->
+        <div class="form-group">
+          <label class="form-label" for="notes">
+            <span>4. تفاصيل الشكل أو ملاحظات إضافية</span>
+            <span class="form-hint">اختياري</span>
+          </label>
+          <textarea id="notes" rows="2" placeholder="اكتب أي وصف إضافي للشكل اللي في بالك..."></textarea>
+        </div>
+
+        <!-- معاينة حية -->
+        <div class="preview-box">
+          <div>
+            <div class="preview-label">ملخص طلبك المباشر:</div>
+            <div class="preview-value" id="livePreview">100 قطعة • بدون اسم • كلاسيك أبيض وأسود</div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب للسيرفر</button>
+        <div id="alertBox" class="alert"></div>
+      </form>
+    </section>
+
+    <!-- قائمة الطلبات المسجلة في الجلسة -->
+    <section class="card" id="ordersSection" style="display: none;">
+      <div class="recent-header">
+        <h2>الطلبات المرسلة مؤخراً</h2>
+        <span class="form-hint" id="ordersCount">0 طلبات</span>
+      </div>
+      <div class="orders-list" id="ordersList"></div>
+    </section>
+  </main>
+
+  <script>
+    const qtyInput = document.getElementById('quantity');
+    const nameInput = document.getElementById('customName');
+    const notesInput = document.getElementById('notes');
+    const livePreview = document.getElementById('livePreview');
+    const chipBtns = document.querySelectorAll('.chip-btn');
+    const styleCards = document.querySelectorAll('.style-card');
+    const orderForm = document.getElementById('orderForm');
+    const alertBox = document.getElementById('alertBox');
+    const submitBtn = document.getElementById('submitBtn');
+    const ordersSection = document.getElementById('ordersSection');
+    const ordersList = document.getElementById('ordersList');
+    const ordersCount = document.getElementById('ordersCount');
+
+    let selectedStyle = 'كلاسيك أبيض وأسود';
+
+    function updatePreview() {
+      const q = qtyInput.value || 0;
+      const n = nameInput.value.trim() || 'بدون اسم';
+      livePreview.textContent = `الكمية: ${q} • الاسم: ${n} • الشكل: ${selectedStyle}`;
+    }
+
+    // أزرار الكمية السريعة
+    chipBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        chipBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        qtyInput.value = btn.dataset.qty;
+        updatePreview();
+      });
+    });
+
+    qtyInput.addEventListener('input', () => {
+      chipBtns.forEach(b => {
+        b.classList.toggle('active', b.dataset.qty === qtyInput.value);
+      });
+      updatePreview();
+    });
+
+    nameInput.addEventListener('input', updatePreview);
+
+    // اختيار الشكل
+    styleCards.forEach(card => {
+      card.addEventListener('click', () => {
+        styleCards.forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedStyle = card.dataset.style;
+        updatePreview();
+      });
+    });
+
+    // جلب الطلبات السابقة من السيرفر
+    async function loadOrders() {
+      try {
+        const res = await fetch('/api/orders');
+        const data = await res.json();
+        if (data.success && data.orders.length > 0) {
+          ordersSection.style.display = 'block';
+          ordersCount.textContent = `${data.orders.length} طلب`;
+          ordersList.innerHTML = data.orders.map(o => `
+            <div class="order-item">
+              <div class="order-main">
+                <span class="order-title">${o.customName} — الكمية: ${o.quantity}</span>
+                <span class="order-meta">الشكل: ${o.style} | ${o.notes}</span>
+              </div>
+              <span class="order-badge">#${o.id}</span>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // إرسال النموذج
+    orderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جاري إرسال الطلب...';
+      alertBox.className = 'alert';
+
+      try {
+        const response = await fetch('/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            quantity: qtyInput.value,
+            customName: nameInput.value,
+            style: selectedStyle,
+            notes: notesInput.value
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alertBox.textContent = `تم استلام طلبك بنجاح! رقم الطلب: ${result.order.id}`;
+          alertBox.classList.add('success');
+          nameInput.value = '';
+          notesInput.value = '';
+          updatePreview();
+          loadOrders();
+        } else {
+          alertBox.textContent = result.message || 'حدث خطأ أثناء الإرسال.';
+          alertBox.classList.add('error');
+        }
+      } catch (error) {
+        alertBox.textContent = 'تعذر الاتصال بالسيرفر.';
+        alertBox.classList.add('error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'إرسال الطلب للسيرفر';
+      }
+    });
+
+    updatePreview();
+    loadOrders();
+  </script>
+</body>
+</html>
