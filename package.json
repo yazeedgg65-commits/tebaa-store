@@ -1,0 +1,12 @@
+{
+  "name": "tebaa-store",
+  "version": "1.0.0",
+  "description": "متجر تباع للطلبات المخصصة داخل السيرفر",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
